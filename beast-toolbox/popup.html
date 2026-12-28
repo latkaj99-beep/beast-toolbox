@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Beast Toolbox</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <button id="backBtn" class="back-btn hidden" title="Back to tools">← Back</button>
+    <img src="icon.png" class="logo" alt="" />
+    <div class="titles">
+      <h1>Beast Toolbox</h1>
+      <span id="subtitle" class="subtitle">10 tools · one place</span>
+    </div>
+  </header>
+
+  <main id="app">
+    <!-- HOME -->
+    <section id="view-home" class="view active">
+      <div id="grid" class="grid"></div>
+      <label class="toggle-bar">
+        <span class="toggle-text">
+          <strong>Show floating button on websites</strong>
+          <small>Quick access to your tools on any page</small>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="floatToggle" />
+          <span class="slider"></span>
+        </span>
+      </label>
+    </section>
+
+    <!-- QUICK NOTES -->
+    <section id="view-notes" class="view">
+      <div class="tool-top">
+        <span class="stats" id="noteStats">0 words · 0 characters</span>
+        <span class="status" id="noteStatus">Saved ✓</span>
+      </div>
+      <textarea id="noteArea" class="note-area" placeholder="Start typing… everything saves automatically." spellcheck="true"></textarea>
+      <div class="actions">
+        <button id="noteCopy" class="btn btn-primary">Copy</button>
+        <button id="noteClear" class="btn btn-ghost">Clear</button>
+      </div>
+    </section>
+
+    <!-- TO-DO -->
+    <section id="view-todo" class="view">
+      <form id="todoForm" class="todo-form" autocomplete="off">
+        <input id="todoInput" class="input" type="text" maxlength="200" placeholder="Add a task and press Enter" />
+        <button type="submit" class="btn-add" title="Add task">+</button>
+      </form>
+      <div class="filters" id="filters">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="active">Active</button>
+        <button class="chip" data-filter="done">Done</button>
+      </div>
+      <ul id="todoList" class="todo-list"></ul>
+      <div class="todo-footer">
+        <span id="todoCount">0 tasks left</span>
+        <button id="clearDone" class="link-btn">Clear done</button>
+      </div>
+    </section>
+
+    <!-- WORD COUNTER -->
+    <section id="view-words" class="view">
+      <div class="wc-stats">
+        <div class="stat"><span class="stat-val" id="wcWords">0</span><span class="stat-label">Words</span></div>
+        <div class="stat"><span class="stat-val" id="wcChars">0</span><span class="stat-label">Characters</span></div>
+        <div class="stat"><span class="stat-val" id="wcCharsNs">0</span><span class="stat-label">Chars (no spaces)</span></div>
+        <div class="stat"><span class="stat-val" id="wcSentences">0</span><span class="stat-label">Sentences</span></div>
+        <div class="stat"><span class="stat-val" id="wcParas">0</span><span class="stat-label">Paragraphs</span></div>
+        <div class="stat"><span class="stat-val" id="wcRead">0 min</span><span class="stat-label">Reading time</span></div>
+      </div>
+      <textarea id="wcArea" class="note-area" placeholder="Paste or type your text here..." spellcheck="true"></textarea>
+      <div class="actions">
+        <button id="wcCopy" class="btn btn-primary">Copy Text</button>
+        <button id="wcClear" class="btn btn-ghost">Clear</button>
+      </div>
+    </section>
+
+    <!-- PASSWORD GENERATOR -->
+    <section id="view-password" class="view">
+      <div class="pw-output">
+        <span id="pwText" class="pw-text" aria-live="polite"></span>
+        <button id="pwRegen" class="icon-btn" title="Generate new password" aria-label="Generate new password"></button>
+      </div>
+      <div class="pw-strength">
+        <div class="pw-bars" id="pwBars"><span></span><span></span><span></span><span></span></div>
+        <span class="pw-strength-label"><strong id="pwStrength">Strong</strong> · <span id="pwBits">0</span> bits</span>
+      </div>
+
+      <div class="pw-card">
+        <div class="pw-len-head">
+          <label for="pwLen">Length</label>
+          <span class="pw-len-val" id="pwLenVal">16</span>
+        </div>
+        <input id="pwLen" class="range" type="range" min="8" max="32" step="1" value="16" />
+      </div>
+
+      <div class="pw-opts">
+        <label class="pw-opt"><input type="checkbox" class="check" id="pwUpper" /><span>Uppercase<small>A–Z</small></span></label>
+        <label class="pw-opt"><input type="checkbox" class="check" id="pwLower" /><span>Lowercase<small>a–z</small></span></label>
+        <label class="pw-opt"><input type="checkbox" class="check" id="pwDigits" /><span>Numbers<small>0–9</small></span></label>
+        <label class="pw-opt"><input type="checkbox" class="check" id="pwSymbols" /><span>Symbols<small>!@#$%</small></span></label>
+        <label class="pw-opt pw-opt-wide"><input type="checkbox" class="check" id="pwSimilar" /><span>Exclude look-alikes<small>No I l 1 O 0 o</small></span></label>
+      </div>
+
+      <div class="actions">
+        <button id="pwCopy" class="btn btn-primary">Copy</button>
+        <button id="pwNew" class="btn btn-ghost">Generate</button>
+      </div>
+    </section>
+
+    <!-- FOCUS TIMER -->
+    <section id="view-timer" class="view">
+      <div class="tm-modes" id="tmModes">
+        <button class="chip active" data-mode="focus">Focus 25m</button>
+        <button class="chip" data-mode="short">Short Break 5m</button>
+        <button class="chip" data-mode="long">Long Break 15m</button>
+        <button class="chip" data-mode="test">Test 1m</button>
+      </div>
+      <div class="tm-dial">
+        <svg viewBox="0 0 200 200" class="tm-svg" aria-hidden="true">
+          <circle class="tm-track" cx="100" cy="100" r="88" />
+          <circle class="tm-progress" id="tmRing" cx="100" cy="100" r="88" />
+        </svg>
+        <div class="tm-center">
+          <span class="tm-time" id="tmTime">25:00</span>
+          <span class="tm-label" id="tmLabel">Focus</span>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="tmStart" class="btn btn-primary">Start</button>
+        <button id="tmPause" class="btn btn-ghost">Pause</button>
+        <button id="tmReset" class="btn btn-ghost">Reset</button>
+      </div>
+      <div class="tm-count">Completed today: <strong id="tmCount">0</strong></div>
+    </section>
+
+    <!-- COLOR PICKER -->
+    <section id="view-color" class="view">
+      <button id="cpBanner" class="cp-banner" title="Click to copy HEX">
+        <span class="cp-banner-hex" id="cpBannerHex">#4F1A7A</span>
+        <span class="cp-banner-rgb" id="cpBannerRgb">rgb(79, 26, 122)</span>
+      </button>
+      <div class="cp-shades">
+        <button class="cp-shade" data-shade="lighter" title="Copy lighter shade"><span class="cp-shade-label">Lighter</span><span class="cp-shade-hex"></span></button>
+        <button class="cp-shade" data-shade="base" title="Copy base color"><span class="cp-shade-label">Base</span><span class="cp-shade-hex"></span></button>
+        <button class="cp-shade" data-shade="darker" title="Copy darker shade"><span class="cp-shade-label">Darker</span><span class="cp-shade-hex"></span></button>
+      </div>
+      <div class="cp-pick-row">
+        <span class="cp-preview" id="cpPreview"></span>
+        <button id="cpPick" class="btn btn-primary cp-pick"><span id="cpPickIcon" class="cp-pick-icon"></span><span id="cpPickLabel">Pick from page</span></button>
+      </div>
+      <input type="color" id="cpInput" class="cp-native" tabindex="-1" aria-hidden="true" />
+      <div class="cp-sv" id="cpSv" tabindex="0" role="slider" aria-label="Saturation and brightness"><span class="cp-sv-handle" id="cpSvHandle"></span></div>
+      <input id="cpHue" class="cp-hue" type="range" min="0" max="359" step="1" value="0" aria-label="Hue" />
+      <div class="cp-rgb">
+        <label>R<input id="cpR" class="cp-num" type="number" min="0" max="255" /></label>
+        <label>G<input id="cpG" class="cp-num" type="number" min="0" max="255" /></label>
+        <label>B<input id="cpB" class="cp-num" type="number" min="0" max="255" /></label>
+      </div>
+      <div class="cp-rows">
+        <div class="cp-row"><span class="cp-fmt">HEX</span><span class="cp-val" id="cpHex"></span><button class="cp-copy" data-fmt="hex">Copy</button></div>
+        <div class="cp-row"><span class="cp-fmt">RGB</span><span class="cp-val" id="cpRgb"></span><button class="cp-copy" data-fmt="rgb">Copy</button></div>
+        <div class="cp-row"><span class="cp-fmt">HSL</span><span class="cp-val" id="cpHsl"></span><button class="cp-copy" data-fmt="hsl">Copy</button></div>
+      </div>
+      <div class="cp-recent-head">
+        <strong>Recent colors</strong>
+        <button id="cpClear" class="link-btn">Clear</button>
+      </div>
+      <div class="cp-recent" id="cpRecent"></div>
+    </section>
+
+    <!-- DAILY QUOTE -->
+    <section id="view-quote" class="view">
+      <div class="dq-clock">
+        <div class="dq-time"><span id="dqTime">00:00</span><span class="dq-sec" id="dqSec">:00</span><span class="dq-ampm" id="dqAmPm"></span></div>
+        <div class="dq-date"><strong id="dqWeekday"></strong><span id="dqDay"></span></div>
+      </div>
+      <form id="dqSearch" class="dq-search" autocomplete="off">
+        <span class="dq-search-icon" id="dqSearchIcon"></span>
+        <input id="dqQuery" type="text" placeholder="Search Google..." aria-label="Search Google" />
+        <button type="submit" class="dq-go">Search</button>
+      </form>
+      <div class="dq-card" id="dqCard">
+        <span class="dq-cat" id="dqCat"></span>
+        <p class="dq-text" id="dqText"></p>
+        <span class="dq-author" id="dqAuthor"></span>
+      </div>
+      <div class="actions">
+        <button id="dqNew" class="btn btn-primary">New quote</button>
+        <button id="dqCopy" class="btn btn-ghost">Copy</button>
+        <button id="dqFav" class="btn btn-ghost">Favorite ♥</button>
+      </div>
+    </section>
+
+    <!-- EMOJI & SYMBOLS -->
+    <section id="view-emoji" class="view">
+      <input id="emSearch" class="input em-search" type="search" placeholder="Search emoji or symbol..." autocomplete="off" />
+      <div class="em-tabs" id="emTabs"></div>
+      <div class="em-recent-wrap"><span class="em-label">Recent</span><div class="em-recent" id="emRecent"></div></div>
+      <div class="em-grid" id="emGrid"></div>
+    </section>
+
+    <!-- DARK MODE -->
+    <section id="view-dark" class="view">
+      <div class="dm-card" id="dmCard">
+        <div class="dm-site">
+          <span class="dm-favicon" id="dmFavicon"></span>
+          <div class="dm-site-text"><strong id="dmHost">Loading…</strong><small id="dmStatus"></small></div>
+        </div>
+        <label class="dm-toggle">
+          <span class="dm-state" id="dmState">OFF</span>
+          <span class="switch"><input type="checkbox" id="dmToggle" aria-label="Dark mode for this site" /><span class="slider"></span></span>
+        </label>
+      </div>
+      <p class="dm-hint">Pages are darkened while photos, videos and canvases keep their real colors.</p>
+      <div class="dm-list-head"><strong>Dark Mode Sites</strong><span class="dm-count" id="dmCount">0</span></div>
+      <ul class="dm-list" id="dmList"></ul>
+    </section>
+
+    <!-- WATER REMINDER -->
+    <section id="view-water" class="view">
+      <div class="dm-card wr-card" id="wrCard">
+        <div class="dm-site">
+          <span class="dm-favicon wr-icon" id="wrIcon"></span>
+          <div class="dm-site-text"><strong>Water reminders</strong><small id="wrStatus"></small></div>
+        </div>
+        <label class="dm-toggle">
+          <span class="dm-state" id="wrState">OFF</span>
+          <span class="switch"><input type="checkbox" id="wrToggle" aria-label="Water reminders on or off" /><span class="slider"></span></span>
+        </label>
+      </div>
+      <div class="tm-modes wr-pills" id="wrPills">
+        <button class="chip" data-min="15">15m</button>
+        <button class="chip active" data-min="30">30m</button>
+        <button class="chip" data-min="45">45m</button>
+        <button class="chip" data-min="60">60m</button>
+        <button class="chip" data-min="1">Test 1m</button>
+      </div>
+      <div class="tm-dial wr-dial" id="wrDial">
+        <svg viewBox="0 0 200 200" class="tm-svg wr-svg" aria-hidden="true">
+          <circle class="tm-track" cx="100" cy="100" r="88" />
+          <circle class="tm-progress" id="wrRing" cx="100" cy="100" r="88" />
+        </svg>
+        <div class="tm-center">
+          <span class="tm-time wr-time" id="wrTime">30:00</span>
+          <span class="tm-label" id="wrLabel">reminders off</span>
+        </div>
+      </div>
+      <div class="wr-tracker">
+        <div class="wr-glasses" id="wrGlasses"></div>
+        <div class="wr-track-foot">
+          <span class="wr-count"><strong id="wrCount">0 / 8 glasses</strong><span class="wr-goal hidden" id="wrGoal"> · Goal reached 🎉</span></span>
+          <button id="wrLog" class="btn btn-primary wr-log">+ Log glass</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLACEHOLDER -->
+    <section id="view-soon" class="view">
+      <div class="soon">
+        <div class="soon-icon" id="soonIcon"></div>
+        <h2 id="soonTitle">Tool</h2>
+        <p>Coming in next step</p>
+        <span class="soon-badge">In development</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Confirm modal -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <h3 id="modalTitle">Are you sure?</h3>
+      <p id="modalText"></p>
+      <div class="actions">
+        <button id="modalCancel" class="btn btn-ghost">Cancel</button>
+        <button id="modalOk" class="btn btn-primary">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="quotes.js"></script>
+  <script src="emoji-data.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

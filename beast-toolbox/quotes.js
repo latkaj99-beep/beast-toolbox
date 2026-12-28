@@ -1,0 +1,35 @@
+'use strict';
+
+/* Shared by popup.js (Tool 7) and newtab.js: 30 quotes { text, author, category } */
+const QUOTES = [
+  { text: 'The only way to do great work is to love what you do.', author: 'Steve Jobs', category: 'Motivation' },
+  { text: 'You can\'t use up creativity. The more you use, the more you have.', author: 'Maya Angelou', category: 'Creativity' },
+  { text: 'Done is better than perfect.', author: 'Sheryl Sandberg', category: 'Productivity' },
+  { text: 'Well done is better than well said.', author: 'Benjamin Franklin', category: 'Productivity' },
+  { text: 'The best way to predict the future is to invent it.', author: 'Alan Kay', category: 'Innovation' },
+  { text: 'Imagination is more important than knowledge.', author: 'Albert Einstein', category: 'Creativity' },
+  { text: 'We are what we repeatedly do. Excellence, then, is not an act, but a habit.', author: 'Will Durant', category: 'Growth' },
+  { text: 'Do what you can, with what you have, where you are.', author: 'Theodore Roosevelt', category: 'Motivation' },
+  { text: 'Inspiration exists, but it has to find you working.', author: 'Pablo Picasso', category: 'Creativity' },
+  { text: 'Creativity takes courage.', author: 'Henri Matisse', category: 'Creativity' },
+  { text: 'Design is not just what it looks like and feels like. Design is how it works.', author: 'Steve Jobs', category: 'Design' },
+  { text: 'Start where you are. Use what you have. Do what you can.', author: 'Arthur Ashe', category: 'Motivation' },
+  { text: 'It does not matter how slowly you go as long as you do not stop.', author: 'Confucius', category: 'Persistence' },
+  { text: 'Genius is one percent inspiration and ninety-nine percent perspiration.', author: 'Thomas Edison', category: 'Persistence' },
+  { text: 'You miss 100% of the shots you don\'t take.', author: 'Wayne Gretzky', category: 'Motivation' },
+  { text: 'Hard work beats talent when talent doesn\'t work hard.', author: 'Tim Notke', category: 'Growth' },
+  { text: 'Don\'t watch the clock; do what it does. Keep going.', author: 'Sam Levenson', category: 'Persistence' },
+  { text: 'The best time to plant a tree was 20 years ago. The second best time is now.', author: 'Chinese proverb', category: 'Growth' },
+  { text: 'Fall seven times, stand up eight.', author: 'Japanese proverb', category: 'Persistence' },
+  { text: 'Creativity is allowing yourself to make mistakes. Art is knowing which ones to keep.', author: 'Scott Adams', category: 'Creativity' },
+  { text: 'Have no fear of perfection — you\'ll never reach it.', author: 'Salvador Dalí', category: 'Creativity' },
+  { text: 'An essential aspect of creativity is not being afraid to fail.', author: 'Edwin Land', category: 'Creativity' },
+  { text: 'Focus is a matter of deciding what things you\'re not going to do.', author: 'John Carmack', category: 'Focus' },
+  { text: 'Discipline is the bridge between goals and accomplishment.', author: 'Jim Rohn', category: 'Focus' },
+  { text: 'Motivation is what gets you started. Habit is what keeps you going.', author: 'Jim Rohn', category: 'Productivity' },
+  { text: 'You can\'t wait for inspiration. You have to go after it with a club.', author: 'Jack London', category: 'Creativity' },
+  { text: 'Great things are done by a series of small things brought together.', author: 'Vincent van Gogh', category: 'Growth' },
+  { text: 'The only limit to our realization of tomorrow will be our doubts of today.', author: 'Franklin D. Roosevelt', category: 'Motivation' },
+  { text: 'Simplicity is prerequisite for reliability.', author: 'Edsger W. Dijkstra', category: 'Design' },
+  { text: 'Every child is an artist. The problem is how to remain an artist once we grow up.', author: 'Pablo Picasso', category: 'Creativity' }
+];

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>New Tab</title>
+  <link rel="icon" href="icon16.png" />
+  <link rel="stylesheet" href="newtab.css" />
+</head>
+<body>
+  <header class="nt-top">
+    <div class="nt-brand"><img src="icon48.png" alt="" /><span>Beast Toolbox</span></div>
+    <button id="themeBtn" class="nt-theme" aria-label="Toggle dark or light mode">
+      <span id="themeIcon" class="nt-theme-icon"></span><span id="themeLabel">Light mode</span>
+    </button>
+  </header>
+
+  <main class="nt-main">
+    <section class="nt-clock">
+      <div class="nt-time"><span id="time">00:00</span><span id="sec" class="nt-sec">:00</span><span id="ampm" class="nt-ampm"></span></div>
+      <div class="nt-date" id="date"></div>
+    </section>
+
+    <form id="search" class="nt-search" autocomplete="off">
+      <span class="nt-search-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      </span>
+      <input id="query" type="text" placeholder="Search Google..." aria-label="Search Google" autofocus />
+      <button type="submit">Search</button>
+    </form>
+
+    <article id="card" class="nt-card">
+      <span id="cat" class="nt-cat"></span>
+      <p id="text" class="nt-text"></p>
+      <span id="author" class="nt-author"></span>
+      <div class="nt-actions">
+        <button id="newBtn" class="nt-btn primary">New quote</button>
+        <button id="copyBtn" class="nt-btn">Copy</button>
+        <button id="favBtn" class="nt-btn">Favorite ♥</button>
+      </div>
+    </article>
+  </main>
+
+  <div id="toast" class="nt-toast"></div>
+  <script src="quotes.js"></script>
+  <script src="newtab.js"></script>
+</body>
+</html>
